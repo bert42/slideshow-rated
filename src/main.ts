@@ -223,6 +223,8 @@ class SlideshowApp {
 
             switch (event.key) {
                 case ' ':
+                case 'ArrowRight':
+                case 'ArrowLeft':
                     event.preventDefault();
                     this.nextImage();
                     break;
@@ -235,10 +237,12 @@ class SlideshowApp {
                     break;
                 case '-':
                 case '_':
+                case 'ArrowDown':
                     this.adjustDelay(-1);
                     break;
                 case '=':
                 case '+':
+                case 'ArrowUp':
                     this.adjustDelay(1);
                     break;
                 case '?':
