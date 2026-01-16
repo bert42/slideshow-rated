@@ -8,10 +8,14 @@ const SCAN_DIRS: &[&str] = &["data", "pics", "pictures", "images", "photos"];
 pub fn scan_images(base_path: &Path) -> Vec<PathBuf> {
     let mut images = Vec::new();
 
-    // Collect all paths to scan (base + parent for dev mode compatibility)
+    // Check if we're in src-tauri (dev mode) - if so, also scan parent
     let mut paths_to_scan = vec![base_path.to_path_buf()];
-    if let Some(parent) = base_path.parent() {
-        paths_to_scan.push(parent.to_path_buf());
+    if let Some(dir_name) = base_path.file_name().and_then(|n| n.to_str()) {
+        if dir_name == "src-tauri" {
+            if let Some(parent) = base_path.parent() {
+                paths_to_scan.push(parent.to_path_buf());
+            }
+        }
     }
 
     for scan_base in &paths_to_scan {
