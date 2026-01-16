@@ -18,6 +18,8 @@ fn main() {
             slideshow_rated::commands::vote_image,
             slideshow_rated::commands::get_image_info,
             slideshow_rated::commands::get_stats,
+            slideshow_rated::commands::get_delay,
+            slideshow_rated::commands::set_delay,
             slideshow_rated::commands::exit_app,
         ])
         .run(tauri::generate_context!())

@@ -50,6 +50,11 @@ class SlideshowApp {
         this.setupStarClickHandlers();
 
         try {
+            // Load saved delay
+            const savedDelay = await invoke<number>('get_delay');
+            this.delay = Math.max(this.minDelay, Math.min(this.maxDelay, savedDelay));
+            this.updateDelayDisplay();
+
             const count = await invoke<number>('scan_and_load');
 
             if (count === 0) {
@@ -190,6 +195,9 @@ class SlideshowApp {
         if (newDelay !== this.delay) {
             this.delay = newDelay;
             this.updateDelayDisplay();
+
+            // Save to database
+            invoke('set_delay', { delay: newDelay });
 
             // Restart timer with new delay
             if (this.timer) {

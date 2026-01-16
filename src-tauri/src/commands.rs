@@ -176,6 +176,19 @@ pub fn get_stats(state: State<AppState>) -> Result<Stats, String> {
 }
 
 #[tauri::command]
+pub fn get_delay(state: State<AppState>) -> Result<i32, String> {
+    match state.db.get_setting("delay").map_err(|e| e.to_string())? {
+        Some(value) => value.parse::<i32>().map_err(|e| e.to_string()),
+        None => Ok(5), // Default delay
+    }
+}
+
+#[tauri::command]
+pub fn set_delay(state: State<AppState>, delay: i32) -> Result<(), String> {
+    state.db.set_setting("delay", &delay.to_string()).map_err(|e| e.to_string())
+}
+
+#[tauri::command]
 pub fn exit_app(app: tauri::AppHandle) {
     app.exit(0);
 }
