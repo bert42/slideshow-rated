@@ -170,6 +170,13 @@ impl Database {
         Ok(Stats { total, voted })
     }
 
+    /// Delete an image from the database
+    pub fn delete_image(&self, path: &str) -> Result<()> {
+        let conn = self.conn.lock().unwrap();
+        conn.execute("DELETE FROM images WHERE path = ?1", params![path])?;
+        Ok(())
+    }
+
     /// Remove images that no longer exist on disk
     pub fn cleanup_missing(&self, existing_paths: &[String]) -> Result<usize> {
         let conn = self.conn.lock().unwrap();

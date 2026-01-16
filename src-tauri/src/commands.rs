@@ -176,6 +176,25 @@ pub fn get_stats(state: State<AppState>) -> Result<Stats, String> {
 }
 
 #[tauri::command]
+pub fn delete_image(state: State<AppState>, path: String) -> Result<(), String> {
+    // Delete from filesystem
+    std::fs::remove_file(&path).map_err(|e| e.to_string())?;
+
+    // Delete from database
+    state.db.delete_image(&path).map_err(|e| e.to_string())?;
+
+    // Remove from in-memory cache
+    let mut images = state.images.lock().unwrap();
+    images.retain(|img| img.path != path);
+
+    // Reset current index if needed
+    let mut current = state.current_index.lock().unwrap();
+    *current = None;
+
+    Ok(())
+}
+
+#[tauri::command]
 pub fn get_delay(state: State<AppState>) -> Result<i32, String> {
     match state.db.get_setting("delay").map_err(|e| e.to_string())? {
         Some(value) => value.parse::<i32>().map_err(|e| e.to_string()),

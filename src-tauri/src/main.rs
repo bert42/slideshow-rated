@@ -20,6 +20,7 @@ fn main() {
             slideshow_rated::commands::get_stats,
             slideshow_rated::commands::get_delay,
             slideshow_rated::commands::set_delay,
+            slideshow_rated::commands::delete_image,
             slideshow_rated::commands::exit_app,
         ])
         .run(tauri::generate_context!())

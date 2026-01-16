@@ -14,12 +14,13 @@ A Tauri desktop application that displays local images in a weighted random slid
 
 | Key | Action |
 |-----|--------|
-| `Space` | Next image immediately |
+| `Space` / `←` / `→` | Next image immediately |
 | `1-5` | Vote current image (1-5 stars) |
-| `-` | Decrease delay (min 1s) |
-| `=` / `+` | Increase delay (max 30s) |
+| `↓` / `-` | Decrease delay (min 1s) |
+| `↑` / `=` / `+` | Increase delay (max 30s) |
+| `D` | Delete current image (file and database entry) |
 | `?` | Toggle help overlay |
-| `Esc` | Close app |
+| `Esc` / `Q` | Close app |
 
 ## Requirements
 

@@ -190,6 +190,22 @@ class SlideshowApp {
         }
     }
 
+    private async deleteCurrentImage() {
+        if (!this.currentImage) return;
+
+        try {
+            await invoke('delete_image', {
+                path: this.currentImage.path,
+            });
+
+            // Move to next image after deletion
+            await this.updateStats();
+            await this.nextImage();
+        } catch (error) {
+            console.error('Failed to delete image:', error);
+        }
+    }
+
     private adjustDelay(delta: number) {
         const newDelay = Math.max(this.minDelay, Math.min(this.maxDelay, this.delay + delta));
         if (newDelay !== this.delay) {
@@ -247,6 +263,10 @@ class SlideshowApp {
                     break;
                 case '?':
                     this.toggleHelp();
+                    break;
+                case 'd':
+                case 'D':
+                    this.deleteCurrentImage();
                     break;
                 case 'Escape':
                 case 'q':
