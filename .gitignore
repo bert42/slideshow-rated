@@ -14,6 +14,7 @@ photos/
 # Build outputs
 src-tauri/target/
 src/main.js
+dist/
 
 # OS files
 .DS_Store
