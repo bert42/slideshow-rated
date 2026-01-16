@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slideshow Rated</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <div id="loading">
+            <p>Scanning for images...</p>
+        </div>
+
+        <div id="no-images" class="hidden">
+            <p>No images found.</p>
+            <p class="hint">Place images in: data/, pics/, pictures/, images/, or photos/</p>
+        </div>
+
+        <div id="slideshow" class="hidden">
+            <img id="current-image" src="" alt="Slideshow image">
+
+            <div id="vote-overlay">
+                <span class="star" data-vote="1"></span>
+                <span class="star" data-vote="2"></span>
+                <span class="star" data-vote="3"></span>
+                <span class="star" data-vote="4"></span>
+                <span class="star" data-vote="5"></span>
+            </div>
+
+            <div id="stats-overlay">
+                <span id="stats-text">0/0 rated</span>
+            </div>
+
+            <div id="delay-overlay">
+                <span id="delay-text">5s</span>
+            </div>
+
+            <div id="progress-bar">
+                <div id="progress-fill"></div>
+            </div>
+
+            <div id="help-overlay" class="hidden">
+                <div class="help-content">
+                    <h3>Keyboard Shortcuts</h3>
+                    <ul>
+                        <li><kbd>Space</kbd> Next image</li>
+                        <li><kbd>1-5</kbd> Vote current image</li>
+                        <li><kbd>-</kbd> Decrease delay</li>
+                        <li><kbd>=</kbd> Increase delay</li>
+                        <li><kbd>?</kbd> Toggle this help</li>
+                        <li><kbd>Esc</kbd> Close app</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>

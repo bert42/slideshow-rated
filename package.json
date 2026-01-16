@@ -1,0 +1,19 @@
+{
+  "name": "slideshow-rated",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:ts": "bun build src/main.ts --outdir src --outfile main.js",
+    "dev": "bun run build:ts && bunx tauri dev",
+    "build": "bun run build:ts && bunx tauri build",
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2",
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2"
+  }
+}
