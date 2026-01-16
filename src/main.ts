@@ -237,6 +237,7 @@ class SlideshowApp {
                     this.toggleHelp();
                     break;
                 case 'Escape':
+                case 'q':
                     invoke('exit_app');
                     break;
             }
