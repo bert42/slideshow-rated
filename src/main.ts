@@ -3,6 +3,7 @@ declare global {
         __TAURI__: {
             core: {
                 invoke: <T>(cmd: string, args?: Record<string, unknown>) => Promise<T>;
+                convertFileSrc: (path: string, protocol?: string) => string;
             };
         };
     }
@@ -20,7 +21,7 @@ interface Stats {
     voted: number;
 }
 
-const { invoke } = window.__TAURI__.core;
+const { invoke, convertFileSrc } = window.__TAURI__.core;
 
 class SlideshowApp {
     private currentImage: ImageInfo | null = null;
@@ -112,16 +113,7 @@ class SlideshowApp {
     }
 
     private convertToAssetUrl(filePath: string): string {
-        // For Tauri v2, use the asset protocol
-        // On different platforms, paths need to be converted properly
-        if (filePath.startsWith('/')) {
-            // Unix path
-            return `asset://localhost${filePath}`;
-        } else {
-            // Windows path - convert backslashes and add prefix
-            const normalizedPath = filePath.replace(/\\/g, '/');
-            return `asset://localhost/${normalizedPath}`;
-        }
+        return convertFileSrc(filePath);
     }
 
     private updateStars(vote: number) {
@@ -245,7 +237,7 @@ class SlideshowApp {
                     this.toggleHelp();
                     break;
                 case 'Escape':
-                    // Close app - could add this functionality later
+                    invoke('exit_app');
                     break;
             }
         });

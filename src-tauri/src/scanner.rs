@@ -8,14 +8,22 @@ const SCAN_DIRS: &[&str] = &["data", "pics", "pictures", "images", "photos"];
 pub fn scan_images(base_path: &Path) -> Vec<PathBuf> {
     let mut images = Vec::new();
 
-    // Scan the base directory (non-recursive, just top level)
-    scan_directory(base_path, &mut images, false);
+    // Collect all paths to scan (base + parent for dev mode compatibility)
+    let mut paths_to_scan = vec![base_path.to_path_buf()];
+    if let Some(parent) = base_path.parent() {
+        paths_to_scan.push(parent.to_path_buf());
+    }
 
-    // Scan known subdirectories recursively
-    for dir_name in SCAN_DIRS {
-        let dir_path = base_path.join(dir_name);
-        if dir_path.exists() && dir_path.is_dir() {
-            scan_directory(&dir_path, &mut images, true);
+    for scan_base in &paths_to_scan {
+        // Scan the base directory (non-recursive, just top level)
+        scan_directory(scan_base, &mut images, false);
+
+        // Scan known subdirectories recursively
+        for dir_name in SCAN_DIRS {
+            let dir_path = scan_base.join(dir_name);
+            if dir_path.exists() && dir_path.is_dir() {
+                scan_directory(&dir_path, &mut images, true);
+            }
         }
     }
 

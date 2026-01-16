@@ -174,3 +174,8 @@ pub fn get_image_info(state: State<AppState>, path: String) -> Result<Option<Ima
 pub fn get_stats(state: State<AppState>) -> Result<Stats, String> {
     state.db.get_stats().map_err(|e| e.to_string())
 }
+
+#[tauri::command]
+pub fn exit_app(app: tauri::AppHandle) {
+    app.exit(0);
+}
